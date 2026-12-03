@@ -19,12 +19,22 @@ pip install ctxpack
 ctxpack ./src --budget 120000 --out context.md
 ```
 
-## Benchmarks
+## Example output
 
-| Repo    | Files | Tokens saved | Time |
-|---------|-------|--------------|------|
-| fastapi | 1,204 | 63%          | 1.2s |
-| django  | 4,881 | 71%          | 3.8s |
+```text
+$ ctxpack . --budget 1500 --out context.md
+wrote context.md (1484 tokens)
+```
+
+`context.md` contains one section per included file, each with a header and
+the file body inside a fenced block, until the token budget is reached.
+Files that would overflow the budget are skipped.
+
+## Why not just concatenate?
+
+Concatenation blows the context window and hides which files mattered.
+`ctxpack` stops at the budget, keeps the manifest inspectable with `--json`,
+and never writes a partial file.
 
 ## License
 
