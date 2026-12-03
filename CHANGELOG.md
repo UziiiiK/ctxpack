@@ -5,6 +5,7 @@
 ### Added
 
 - Test suite covering output, budget enforcement and `.git` exclusion.
+- `--json` flag emits a machine-readable manifest of files and token counts.
 - `CHANGELOG.md`.
 - CI runs `pytest` on every push and pull request.
 
