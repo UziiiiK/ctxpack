@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctxpack"
+version = "0.1.0"
+description = "Minimal context packer for LLM coding agents"
+requires-python = ">=3.10"
+dependencies = ["tiktoken>=0.7"]
+
+[project.scripts]
+ctxpack = "ctxpack.cli:main"
