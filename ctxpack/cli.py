@@ -1,9 +1,12 @@
 import argparse
 import pathlib
 
+from ctxpack import __version__
+
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--version", action="version", version=f"ctxpack {__version__}")
     parser.add_argument("root")
     parser.add_argument("--budget", type=int, default=120_000)
     parser.add_argument("--out", default="context.md")
