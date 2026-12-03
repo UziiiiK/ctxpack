@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -45,3 +46,15 @@ def test_ignores_git_directory(tmp_path, monkeypatch):
 
     assert "keep.py" in text
     assert "secret = True" not in text
+
+
+def test_json_manifest(tmp_path, monkeypatch, capsys):
+    (tmp_path / "a.py").write_text("a = 1\n")
+    monkeypatch.setattr(sys, "argv", ["ctxpack", str(tmp_path), "--json"])
+
+    main()
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["total_tokens"] > 0
+    assert payload["files"][0]["path"].endswith("a.py")
+
